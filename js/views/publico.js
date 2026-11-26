@@ -138,16 +138,16 @@ Object.assign(DulceMiradaApp.prototype, {
     SelectServiceFromPublic(idServicio) {
         this.bookingState.idServicio = idServicio;
         this.navigate('LOGIN');
-        this.showToast('Inicie sesión o seleccione una cuenta de demostración para reservar este servicio.', 'info', 'Reservación Dulce Mirada');
+        this.showToast('Inicie sesión para reservar este servicio.', 'info', 'Reservación Dulce Mirada');
     },
 
     // Vista Iniciar Sesión (CU02 / CU03)
     renderLoginView() {
         return `
-            <div class="max-w-4xl mx-auto px-4 py-12 animate-fade-in">
-                <div class="bg-white rounded-3xl shadow-xl border border-rosequartz overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            <div class="max-w-md mx-auto px-4 py-12 animate-fade-in">
+                <div class="bg-white rounded-3xl shadow-xl border border-rosequartz overflow-hidden">
                     <!-- Columna Izquierda: Formulario Login -->
-                    <div class="md:col-span-7 p-8 sm:p-10">
+                    <div class="p-8 sm:p-10">
                         <span class="text-[11px] font-bold uppercase tracking-widest text-berry">RF02 · RF03 · CU02 Iniciar Sesión</span>
                         <h2 class="text-2xl sm:text-3xl font-bold text-plum mt-1 mb-2">Bienvenida a Dulce Mirada</h2>
                         <p class="text-xs text-plum/70 mb-6">Ingrese sus credenciales para acceder al panel correspondiente a su rol.</p>
@@ -157,7 +157,7 @@ Object.assign(DulceMiradaApp.prototype, {
                                 <label class="block text-xs font-bold text-plum mb-1.5">Nombre de Usuario</label>
                                 <div class="relative">
                                     <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-berry/60 text-sm"></i>
-                                    <input type="text" id="login-username" required placeholder="Ej. mtorres, rnunez, vmendoza"
+                                    <input type="text" id="login-username" required placeholder="Su nombre de usuario"
                                         class="w-full pl-10 pr-4 py-3 rounded-xl border border-rosequartz bg-rosebg/50 text-sm focus:outline-none focus:border-berry">
                                 </div>
                             </div>
@@ -186,64 +186,9 @@ Object.assign(DulceMiradaApp.prototype, {
                             </button>
                         </div>
                     </div>
-
-                    <!-- Columna Derecha: Autocompletado de Credenciales para Pruebas -->
-                    <div class="md:col-span-5 luxury-gradient text-white p-8 flex flex-col justify-between">
-                        <div>
-                            <span class="px-2.5 py-1 rounded-full bg-gold text-plum font-bold text-[10px] uppercase">Acceso Rápido Evaluador</span>
-                            <h3 class="text-xl font-bold mt-3 mb-2">Cuentas Precargadas</h3>
-                            <p class="text-xs text-rosequartz/90 leading-relaxed mb-5">
-                                Haga clic en cualquiera de los 3 actores del sistema para autocompletar sus credenciales e iniciar sesión:
-                            </p>
-
-                            <div class="space-y-2.5 text-xs">
-                                <button onclick="app.fillAndSubmitLogin('rnunez', 'admin123')" class="w-full p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-left transition flex items-center justify-between">
-                                    <div>
-                                        <p class="font-bold text-gold"><i class="fa-solid fa-crown mr-1"></i> Administradora</p>
-                                        <p class="text-[11px] text-white/90">Rosa Núñez (user: <b>rnunez</b>)</p>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-
-                                <button onclick="app.fillAndSubmitLogin('mtorres', 'cliente123')" class="w-full p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-left transition flex items-center justify-between">
-                                    <div>
-                                        <p class="font-bold text-pink-200"><i class="fa-solid fa-user-check mr-1"></i> Actora: Cliente</p>
-                                        <p class="text-[11px] text-white/90">María Torres (user: <b>mtorres</b>)</p>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-
-                                <button onclick="app.fillAndSubmitLogin('vmendoza', 'personal123')" class="w-full p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-left transition flex items-center justify-between">
-                                    <div>
-                                        <p class="font-bold text-emerald-200"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Personal de Atención</p>
-                                        <p class="text-[11px] text-white/90">Valeria Mendoza (user: <b>vmendoza</b>)</p>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="pt-6 text-[11px] text-rosequartz/70">
-                            Incluye validación automática de caso de uso <b>&lt;&lt;include&gt;&gt; CU03 Validar Credenciales</b>.
-                        </div>
-                    </div>
                 </div>
             </div>
         `;
-    },
-
-    fillAndSubmitLogin(u, p) {
-        const uInput = document.getElementById('login-username');
-        const pInput = document.getElementById('login-password');
-        if (uInput && pInput) {
-            uInput.value = u;
-            pInput.value = p;
-        }
-        const res = this.ctrlAuth.validarCredenciales(u, p);
-        if (res.valido) {
-            this.loginWithUserObject(res.usuario);
-            this.renderHeader();
-            this.renderViewport();
-        }
     },
 
     handleLoginSubmit(e) {
